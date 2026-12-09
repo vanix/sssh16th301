@@ -1,0 +1,2 @@
+import{a as e}from"https://app.framerstatic.com/chunk-ZZYXBSST.js";import{a as n}from"https://app.framerstatic.com/chunk-SWYZG2NI.js";import{e as r}from"https://app.framerstatic.com/chunk-WLHSDIGQ.js";var t=r(n(),1);function i(){let o=e.values.panelPadding;return(0,t.useMemo)(()=>({top:o,right:-o,bottom:-o,left:o}),[o])}export{i as a};
+//# sourceMappingURL=https://app.framerstatic.com/chunk-RZA7QQTJ.js.map
