@@ -18,6 +18,8 @@
   - 所有 `.mjs` 已改名為 `.js`，避免主機把 `.mjs` 當成 `text/plain` 而拒絕載入模組
   - `canonical` / `og:url` 已改成 `https://vanix.github.io/sssh16th301/`
   - `<html>` 已加上 `lang="zh-Hant"`
+  - `index.html` 末尾加了一小段 script，把照片牆內絕對定位的照片水平置中，讓左右留白相等（Framer 匯出的照片是用固定 px 座標，遇到不同螢幕寬度會偏一邊）
+  - Service Worker 會攔截 Framer 編輯列對 `/assets/framer.com/edit/` 的探測請求並回傳空 JSON，避免 console 出現 404
 - 如果之後重新從 Framer 匯出，這些修正不會自動套用，需要重做。
 
 ## 部署
