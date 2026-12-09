@@ -4,7 +4,7 @@ self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 const H=["framerusercontent.com","app.framerstatic.com","beloved-advantage-048922.framer.app"];
 const hit=h=>H.some(x=>x.startsWith(".")?(h===x.slice(1)||h.endsWith(x)):h===x);
 self.addEventListener("fetch",e=>{try{const u=new URL(e.request.url);
-if(u.pathname===self.registration.scope+"assets/framer.com/edit/"){e.respondWith(new Response("{}",{headers:{"content-type":"application/json"}}));return}
+if(u.pathname.endsWith("/assets/framer.com/edit/")){e.respondWith(new Response("{}",{headers:{"content-type":"application/json"}}));return}
 if(!hit(u.hostname))return;
 const local=n=>new URL(n,self.registration.scope).href;
 const rm=/[?&]range=(\d+)-(\d+)/.exec(u.search);
