@@ -139,5 +139,55 @@
 	<!-- Start of bodyEnd -->
     
     <!-- End of bodyEnd -->
+<script>
+/* Center the absolutely-positioned photo collage inside the photo wall so the
+   left and right whitespace stay equal at every viewport width. */
+(function () {
+  var WALL_NAME = "青春照片牆";
+  function getWall() {
+    var wall = document.querySelector('[data-framer-name="' + WALL_NAME + '"]');
+    if (!wall) return null;
+    var list = [], nodes = wall.querySelectorAll("div");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.offsetParent === wall && getComputedStyle(el).position === "absolute" && el.querySelector("img")) list.push(el);
+    }
+    return list.length ? { wall: wall, list: list } : null;
+  }
+  function center() {
+    var w = getWall();
+    if (!w) return;
+    var i, wall = w.wall, list = w.list;
+    for (i = 0; i < list.length; i++) list[i].style.translate = "none";
+    var wr = wall.getBoundingClientRect(), cs = getComputedStyle(wall);
+    var left = wr.left + (parseFloat(cs.paddingLeft) || 0);
+    var right = wr.right - (parseFloat(cs.paddingRight) || 0);
+    var min = Infinity, max = -Infinity;
+    for (i = 0; i < list.length; i++) {
+      var r = list[i].getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      if (r.left < min) min = r.left;
+      if (r.right > max) max = r.right;
+    }
+    if (!isFinite(min) || !isFinite(max)) return;
+    var dx = ((left - min) - (max - right)) / 2;
+    if (Math.abs(dx) < 0.5) return;
+    for (i = 0; i < list.length; i++) list[i].style.translate = dx.toFixed(2) + "px 0";
+  }
+  var raf = 0;
+  function schedule() {
+    if (raf) return;
+    raf = requestAnimationFrame(function () { raf = 0; center(); });
+  }
+  window.addEventListener("resize", schedule);
+  window.addEventListener("load", schedule);
+  document.addEventListener("DOMContentLoaded", schedule);
+  schedule();
+  setTimeout(schedule, 300);
+  setTimeout(schedule, 1200);
+  setTimeout(schedule, 3000);
+  if (window.ResizeObserver) { try { new ResizeObserver(schedule).observe(document.body); } catch (e) {} }
+})();
+</script>
 </body>
 </html>
