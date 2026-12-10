@@ -1,2 +1,0 @@
-import{c as s}from"https://app.framerstatic.com/chunk-YVT73FKN.js";import{a as f}from"https://app.framerstatic.com/chunk-SWYZG2NI.js";import{e as o}from"https://app.framerstatic.com/chunk-WLHSDIGQ.js";var e=o(f(),1);function l(r){let t=(0,e.useRef)(r);return(0,e.useInsertionEffect)(()=>{t.current=r},[r]),s((...n)=>{let u=t.current;return u(...n)},[])}export{l as a};
-//# sourceMappingURL=https://app.framerstatic.com/chunk-VMMD2EFP.js.map

@@ -1,2 +1,0 @@
-import{a as r}from"https://app.framerstatic.com/chunk-QFU6OGL3.js";import{a as o}from"https://app.framerstatic.com/chunk-2FCXHKEL.js";import{a}from"https://app.framerstatic.com/chunk-SWYZG2NI.js";import{e}from"https://app.framerstatic.com/chunk-WLHSDIGQ.js";var i="c688seo";var t=e(a());var n=e(o()),H=t.default.forwardRef(function({children:s,className:c,...l},m){return(0,n.jsx)("div",{ref:m,...l,className:r(c,i),children:t.default.Children.only(s)})});export{i as a,H as b};
-//# sourceMappingURL=https://app.framerstatic.com/chunk-WPWSHZF5.js.map
