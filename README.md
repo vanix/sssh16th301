@@ -19,6 +19,7 @@
   - `canonical` / `og:url` 已改成 `https://vanix.github.io/sssh16th301/`
   - `<html>` 已加上 `lang="zh-Hant"`
   - `index.html` 末尾加了一小段 script，把照片牆內絕對定位的照片水平置中，讓左右留白相等（Framer 匯出的照片是用固定 px 座標，遇到不同螢幕寬度會偏一邊）
+  - `index.html` 內另有一段 style，把照片卡片改成白色拍立得底片（白框＋柔和陰影），並隱藏框內的編號／標題文字，只留下照片與下方白邊
   - Service Worker 會攔截 Framer 編輯列對 `/assets/framer.com/edit/` 的探測請求並回傳空 JSON，避免 console 出現 404
 - 如果之後重新從 Framer 匯出，這些修正不會自動套用，需要重做。
 
@@ -58,6 +59,7 @@ git push -u origin main
 - 0 個 console error、0 個 4xx/5xx
 - 點照片可正常載入本機大圖
 - 遠端 module chunk 由 Service Worker 接手（`workerStart > 0`）
+- 照片牆 30 張卡片皆為白底、統一陰影，框內文字已隱藏，左右留白相等
 
 ## 網址
 
