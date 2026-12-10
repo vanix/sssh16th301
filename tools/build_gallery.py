@@ -31,6 +31,8 @@ MARK_START = "<!-- gallery:start -->"
 MARK_END = "<!-- gallery:end -->"
 SUPPORTED = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".gif", ".tif", ".tiff"}
 TILTS = [-1.6, 1.1, -0.7, 1.7, -1.2, 0.8, -1.9, 1.3, -0.5, 1.5, -1.0, 0.6]
+FLOAT_AMPS = [3.0, 2.4, 3.4, 2.7, 3.1, 2.5, 3.3, 2.6, 2.9, 2.3, 3.2, 2.8]
+FLOAT_DURS = [6.8, 8.4, 7.2, 7.9, 6.4, 8.8, 7.6, 8.1, 6.6, 8.6, 7.0, 8.3]
 FULL_EDGE = 1600
 THUMB_EDGE = 720
 
@@ -70,9 +72,12 @@ def build_block(entries: list[dict]) -> str:
     figs = []
     for i, e in enumerate(entries):
         tilt = TILTS[i % len(TILTS)]
+        amp = FLOAT_AMPS[i % len(FLOAT_AMPS)]
+        dur = FLOAT_DURS[i % len(FLOAT_DURS)]
+        delay = -round((i * 1.13 + 0.6) % 8.0, 2)
         alt = html.escape(f"班級照片 {i + 1:02d}", quote=True)
         figs.append(
-            f'      <figure class="polaroid" style="--tilt:{tilt}deg" data-full="assets/photos/{e["full"]}">'
+            f'      <figure class="polaroid" style="--tilt:{tilt}deg; --float-amp:{amp:g}px; --float-duration:{dur:g}s; --float-delay:{delay:g}s" data-full="assets/photos/{e["full"]}">'
             f'<img src="assets/photos/thumbs/{e["thumb"]}" alt="{alt}" width="{e["w"]}" height="{e["h"]}" loading="lazy" decoding="async">'
             f"</figure>"
         )

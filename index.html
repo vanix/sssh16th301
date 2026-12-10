@@ -232,10 +232,19 @@ body {
   background: #fff;
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16), 0 3px 8px rgba(0, 0, 0, 0.10);
   transform: rotate(var(--tilt, 0deg));
+  animation: drift var(--float-duration, 7s) ease-in-out var(--float-delay, 0s) infinite;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   cursor: zoom-in;
   outline: none;
 }
+@keyframes drift {
+  0%, 100% { translate: 0 calc(-1 * var(--float-amp, 3px)); }
+  50% { translate: 0 var(--float-amp, 3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .polaroid { animation: none; }
+}
+body.lb-open .polaroid { animation-play-state: paused; }
 .polaroid img {
   display: block;
   width: 100%;
@@ -349,11 +358,11 @@ body.lb-open { overflow: hidden; }
       </div>
       <div class="wall">
         <div class="wall-grid" data-count="5">
-      <figure class="polaroid" style="--tilt:-1.6deg" data-full="assets/photos/photo-01.jpg"><img src="assets/photos/thumbs/photo-01.jpg" alt="班級照片 01" width="540" height="720" loading="lazy" decoding="async"></figure>
-      <figure class="polaroid" style="--tilt:1.1deg" data-full="assets/photos/photo-02.jpg"><img src="assets/photos/thumbs/photo-02.jpg" alt="班級照片 02" width="540" height="720" loading="lazy" decoding="async"></figure>
-      <figure class="polaroid" style="--tilt:-0.7deg" data-full="assets/photos/photo-03.jpg"><img src="assets/photos/thumbs/photo-03.jpg" alt="班級照片 03" width="720" height="477" loading="lazy" decoding="async"></figure>
-      <figure class="polaroid" style="--tilt:1.7deg" data-full="assets/photos/photo-04.jpg"><img src="assets/photos/thumbs/photo-04.jpg" alt="班級照片 04" width="540" height="720" loading="lazy" decoding="async"></figure>
-      <figure class="polaroid" style="--tilt:-1.2deg" data-full="assets/photos/photo-05.jpg"><img src="assets/photos/thumbs/photo-05.jpg" alt="班級照片 05" width="540" height="720" loading="lazy" decoding="async"></figure>
+      <figure class="polaroid" style="--tilt:-1.6deg; --float-amp:3px; --float-duration:6.8s; --float-delay:-0.6s" data-full="assets/photos/photo-01.jpg"><img src="assets/photos/thumbs/photo-01.jpg" alt="班級照片 01" width="540" height="720" loading="lazy" decoding="async"></figure>
+      <figure class="polaroid" style="--tilt:1.1deg; --float-amp:2.4px; --float-duration:8.4s; --float-delay:-1.73s" data-full="assets/photos/photo-02.jpg"><img src="assets/photos/thumbs/photo-02.jpg" alt="班級照片 02" width="540" height="720" loading="lazy" decoding="async"></figure>
+      <figure class="polaroid" style="--tilt:-0.7deg; --float-amp:3.4px; --float-duration:7.2s; --float-delay:-2.86s" data-full="assets/photos/photo-03.jpg"><img src="assets/photos/thumbs/photo-03.jpg" alt="班級照片 03" width="720" height="477" loading="lazy" decoding="async"></figure>
+      <figure class="polaroid" style="--tilt:1.7deg; --float-amp:2.7px; --float-duration:7.9s; --float-delay:-3.99s" data-full="assets/photos/photo-04.jpg"><img src="assets/photos/thumbs/photo-04.jpg" alt="班級照片 04" width="540" height="720" loading="lazy" decoding="async"></figure>
+      <figure class="polaroid" style="--tilt:-1.2deg; --float-amp:3.1px; --float-duration:6.4s; --float-delay:-5.12s" data-full="assets/photos/photo-05.jpg"><img src="assets/photos/thumbs/photo-05.jpg" alt="班級照片 05" width="540" height="720" loading="lazy" decoding="async"></figure>
         </div>
       </div>
     </section>
