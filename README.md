@@ -20,8 +20,23 @@
   - `<html>` 已加上 `lang="zh-Hant"`
   - `index.html` 末尾加了一小段 script，把照片牆內絕對定位的照片水平置中，讓左右留白相等（Framer 匯出的照片是用固定 px 座標，遇到不同螢幕寬度會偏一邊）
   - `index.html` 內另有一段 style，把照片卡片改成白色拍立得底片（白框＋柔和陰影），並隱藏框內的編號／標題文字，只留下照片與下方白邊
+  - 額外拍立得區塊（`<!-- extra-photos:start -->` … `<!-- extra-photos:end -->`）放在 `#main` 外面，等 Framer hydration 完成後才移到照片牆與結語之間；因為 Framer 會清掉 `#main` 內不屬於它的節點
   - Service Worker 會攔截 Framer 編輯列對 `/assets/framer.com/edit/` 的探測請求並回傳空 JSON，避免 console 出現 404
 - 如果之後重新從 Framer 匯出，這些修正不會自動套用，需要重做。
+
+## 新增／更換「更多日常」照片
+
+把照片（jpg / png / webp / gif / bmp / tif）放進桌面的 `photo` 資料夾，然後執行：
+
+```bash
+python tools/build_extra_gallery.py
+```
+
+- 會自動轉正、壓縮，產生 `assets/photos/`（大圖，最長邊 1600px）與 `assets/photos/thumbs/`（縮圖，最長邊 720px）
+- 依檔名自然排序編號為 `moment-01.jpg`、`moment-02.jpg`…
+- 重新產生時會先清掉舊的 `moment-*.jpg`，再重建 `index.html` 裡的區塊（不會重複）
+- 5 張以下用 2／3 欄排版；9 張以上桌機自動變成 4 欄
+- 區塊標題可用參數調整：`--kicker "更多日常 / MORE MOMENTS" --title "little moments"`
 
 ## 部署
 
@@ -60,6 +75,7 @@ git push -u origin main
 - 點照片可正常載入本機大圖
 - 遠端 module chunk 由 Service Worker 接手（`workerStart > 0`）
 - 照片牆 30 張卡片皆為白底、統一陰影，框內文字已隱藏，左右留白相等
+- 「更多日常」5 張照片以拍立得樣式顯示在照片牆與結語之間，390／810／1200／1440px 皆正常，燈箱可放大與左右切換
 
 ## 網址
 
