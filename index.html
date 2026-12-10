@@ -4,6 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OUR DAYS｜我們的班級影像誌</title>
+<script>
+/* Remove the old Framer service worker that shipped with the previous build. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var KEY = 'sssh16th301-sw-cleanup';
+  function isOld(worker) {
+    return !!worker && /f2c-sw\.js/.test(worker.scriptURL);
+  }
+  navigator.serviceWorker.getRegistrations().then(function (regs) {
+    var old = regs.filter(function (r) {
+      return isOld(r.active) || isOld(r.waiting) || isOld(r.installing);
+    });
+    if (!old.length) return;
+    if (sessionStorage.getItem(KEY)) return;
+    sessionStorage.setItem(KEY, '1');
+    var jobs = old.map(function (r) { return r.unregister(); });
+    Promise.all(jobs).then(function () {
+      if (navigator.serviceWorker.controller) location.reload();
+    });
+  });
+})();
+</script>
 <meta name="description" content="收藏全班一起笑、一起鬧的青春回憶。">
 <link rel="canonical" href="https://vanix.github.io/sssh16th301/">
 <meta property="og:type" content="website">
