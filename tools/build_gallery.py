@@ -8,8 +8,7 @@ Usage:
     python tools/build_gallery.py --source "C:\path\to\photos"
 
 Put new photos in the source folder (default: Desktop\photo), run the script,
-then commit + push. Re-running replaces the gallery instead of duplicating it,
-and keeps the photo count in the page copy in sync.
+then commit + push. Re-running replaces the gallery instead of duplicating it.
 
 The generated block is delimited by:
     <!-- gallery:start --> ... <!-- gallery:end -->
@@ -104,11 +103,6 @@ def inject(index_path: Path, block: str, count: int) -> None:
         text,
         count=1,
         flags=re.S,
-    )
-    text = re.sub(
-        r'(<span class="js-count">).*?(</span>)',
-        lambda m: f"{m.group(1)}{count}{m.group(2)}",
-        text,
     )
     index_path.write_text(text, encoding="utf-8", newline="")
 

@@ -27,7 +27,7 @@
    - 自動轉正、壓縮，產生 `assets/photos/photo-01.jpg`… 與 `assets/photos/thumbs/photo-01.jpg`…
    - 依檔名自然排序（`IMG_2` 會在 `IMG_10` 前面）
    - 重新產生 `index.html` 裡 `<!-- gallery:start -->` … `<!-- gallery:end -->` 之間的照片牆（不會重複）
-   - 同步更新「N 個瞬間」的數字
+
 4. 進 Git 提交並推上 `main`，GitHub Pages 會自動更新。
 
 需求：Python 3 與 Pillow（`pip install pillow`）。
