@@ -141,14 +141,6 @@ body {
   letter-spacing: -0.06em;
   color: var(--ink);
 }
-.issue {
-  margin: 0 0 2px;
-  font-size: 12px;
-  line-height: 1.5;
-  font-weight: 500;
-  color: var(--green);
-  white-space: nowrap;
-}
 
 /* Opening panel */
 .opening {
@@ -187,29 +179,7 @@ body {
 }
 
 /* Gallery */
-.gallery { margin-top: 8px; }
-.gallery-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 20px 2px 10px;
-}
-.eyebrow {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
-  font-weight: 700;
-  color: var(--green-deep);
-}
-.hint {
-  margin: 0 0 1px;
-  font-size: 12px;
-  line-height: 1.5;
-  font-weight: 500;
-  color: var(--green);
-  text-align: right;
-}
+.gallery { margin-top: 20px; }
 
 .wall {
   background: var(--mint);
@@ -273,13 +243,6 @@ body.lb-open .polaroid { animation-play-state: paused; }
   line-height: 1.2;
   color: var(--ink);
 }
-.footnote {
-  margin: 8px 0 0;
-  font-size: 12px;
-  line-height: 1.5;
-  font-weight: 500;
-  color: var(--green);
-}
 
 /* Lightbox */
 .lightbox {
@@ -327,8 +290,6 @@ body.lb-open { overflow: hidden; }
 @media (max-width: 620px) {
   .page { padding: 0 16px 24px; }
   .masthead { padding: 14px 0 15px; }
-  .gallery-head { align-items: flex-start; flex-direction: column; gap: 2px; padding: 18px 2px 10px; }
-  .hint { text-align: left; }
   .wall-grid { gap: 14px; }
   .polaroid { width: calc(50% - 7px); padding: 7px 7px 20px; }
   .lb-prev, .lb-next { width: 38px; height: 38px; font-size: 24px; }
@@ -340,7 +301,6 @@ body.lb-open { overflow: hidden; }
 <main class="page">
   <header class="masthead">
     <p class="logo">OUR DAYS.</p>
-    <p class="issue">班級影像誌&nbsp;&nbsp;/&nbsp;&nbsp;VOL. 01</p>
   </header>
 
   <section class="opening">
@@ -352,10 +312,6 @@ body.lb-open { overflow: hidden; }
 
 <!-- gallery:start -->
     <section class="gallery" aria-label="班級照片">
-      <div class="gallery-head">
-        <p class="eyebrow">全班影像誌 / 5 PHOTOS</p>
-        <p class="hint">點按照片，重溫這一刻</p>
-      </div>
       <div class="wall">
         <div class="wall-grid" data-count="5">
       <figure class="polaroid" style="--tilt:-1.6deg; --float-amp:6px; --float-duration:5.2s; --float-delay:-0.6s" data-full="assets/photos/photo-01.jpg"><img src="assets/photos/thumbs/photo-01.jpg" alt="班級照片 01" width="540" height="720" loading="lazy" decoding="async"></figure>
@@ -370,7 +326,6 @@ body.lb-open { overflow: hidden; }
 
   <footer class="colophon">
     <p class="closing">Our story goes on…</p>
-    <p class="footnote">OUR DAYS / 01—<span class="js-range">05</span>　·　本頁 <span class="js-count">5</span> 張照片，點按即可放大瀏覽。</p>
   </footer>
 </main>
 

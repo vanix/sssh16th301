@@ -85,10 +85,6 @@ def build_block(entries: list[dict]) -> str:
     count = len(entries)
     return f"""{MARK_START}
     <section class="gallery" aria-label="班級照片">
-      <div class="gallery-head">
-        <p class="eyebrow">全班影像誌 / {count} PHOTOS</p>
-        <p class="hint">點按照片，重溫這一刻</p>
-      </div>
       <div class="wall">
         <div class="wall-grid" data-count="{count}">
 {figures}
@@ -112,11 +108,6 @@ def inject(index_path: Path, block: str, count: int) -> None:
     text = re.sub(
         r'(<span class="js-count">).*?(</span>)',
         lambda m: f"{m.group(1)}{count}{m.group(2)}",
-        text,
-    )
-    text = re.sub(
-        r'(<span class="js-range">).*?(</span>)',
-        lambda m: f"{m.group(1)}{count:02d}{m.group(2)}",
         text,
     )
     index_path.write_text(text, encoding="utf-8", newline="")
