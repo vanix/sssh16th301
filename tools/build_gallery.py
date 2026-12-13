@@ -26,9 +26,16 @@ try:
 except ImportError:
     sys.exit("Pillow is required: pip install pillow")
 
+try:  # optional: lets the script read HEIC/HEIF straight from iPhone exports
+    import pillow_heif
+
+    pillow_heif.register_heif_opener()
+except ImportError:
+    pass
+
 MARK_START = "<!-- gallery:start -->"
 MARK_END = "<!-- gallery:end -->"
-SUPPORTED = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".gif", ".tif", ".tiff"}
+SUPPORTED = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".gif", ".tif", ".tiff", ".heic", ".heif"}
 TILTS = [-1.6, 1.1, -0.7, 1.7, -1.2, 0.8, -1.9, 1.3, -0.5, 1.5, -1.0, 0.6]
 FLOAT_AMPS = [6.0, 5.0, 7.0, 5.5, 6.5, 5.0, 6.8, 5.4, 6.2, 4.8, 7.0, 5.8]
 FLOAT_DURS = [5.2, 6.4, 5.6, 6.8, 4.9, 6.6, 5.4, 6.2, 5.8, 6.9, 5.1, 6.5]

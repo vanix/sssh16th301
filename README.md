@@ -14,7 +14,7 @@
 
 ## 新增／更換照片
 
-1. 把照片（jpg / png / webp / gif / bmp / tif）放進桌面的 `photo` 資料夾（或任何資料夾）。
+1. 把照片（jpg / png / webp / gif / bmp / tif / heic）放進桌面的 `photo` 資料夾（或任何資料夾）。
 2. 執行：
 
    ```bash
@@ -31,6 +31,8 @@
 4. 進 Git 提交並推上 `main`，GitHub Pages 會自動更新。
 
 需求：Python 3 與 Pillow（`pip install pillow`）。
+
+iPhone 的 HEIC 照片需加裝 `pillow-heif`（`pip install pillow-heif`），腳本會自動轉正並輸出成 JPG；沒安裝時 HEIC 會被略過。
 
 照片會以拍立得樣式（白框＋陰影＋微傾斜）呈現，每張卡片以不同節奏上下漂浮；系統開啟「減少動態效果」時會自動停用漂浮。桌機 3 欄、平板 2 欄、手機 2 欄；點擊或按 Enter 可放大，方向鍵切換、Esc 關閉。
 
