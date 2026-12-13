@@ -91,8 +91,8 @@
         <p class="section-note">點一下照片可以放大看，<br>用 ← → 或按 ESC 也能操作。</p>
       </div>
 
-      <!-- 分類按鈕由 script.js 依照片資料產生 -->
-      <div class="filters" id="filters" role="group" aria-label="照片分類篩選"></div>
+      <!-- 分類按鈕由 script.js 產生；沒有任何分類時整排會隱藏 -->
+      <div class="filters" id="filters" role="group" aria-label="照片分類篩選" hidden></div>
       <p class="result-count" id="resultCount" aria-live="polite"></p>
 
       <div class="masonry" id="galleryGrid" aria-live="polite"></div>
@@ -132,6 +132,7 @@
     </div>
   </div>
 
+  <script src="photos.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

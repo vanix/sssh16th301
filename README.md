@@ -67,8 +67,23 @@ GitHub repo → **Settings → Pages**：
 
 - `neo/index.html`：Tailwind CSS（CDN）+ 原生 JS 的單頁照片牆
 - `neo/style.css`：硬邊陰影、膠帶／貼紙、跑馬燈與進場動畫
-- `neo/script.js`：照片資料陣列（`PHOTOS`）、分類篩選、燈箱與鍵盤操作
+- `neo/photos.js`：184 張照片的清單（編號、拍攝日期、長寬比、各尺寸路徑）
+- `neo/script.js`：卡片渲染、燈箱與鍵盤操作
 
-要換照片時改 `neo/script.js` 的 `PHOTOS`（`id`／`url`／`title`／`category`／`aspectRatio`），`url` 可以直接填本地路徑。
+照片沿用 `assets/photos/` 裡已壓好的三種尺寸，卡片透過 `srcset` 自動挑選（手機會用小縮圖），全部都是 `loading="lazy"`。
+
+`neo/photos.js` 的每筆資料長這樣：
+
+```js
+{ n: 4, title: '2026.04.19', w: 720, h: 405, sw: 360 }
+```
+
+- `n`：對應 `assets/photos/photo-004.jpg`、`thumbs/`、`thumbs-sm/`
+- `title`：拍攝日期（從 EXIF 讀取）；留空會顯示「未標日期」並排到最後
+- `w` / `h` / `sw`：縮圖尺寸，用來預留長寬比、產生 `srcset`
+
+卡片會依拍攝日期「新 → 舊」排序（`neo/script.js` 的 `SORT_BY_DATE`，改成 `false` 就回到檔名順序）。沒有 caption、沒有分類，所以燈箱只顯示日期，篩選列會自動隱藏；之後若幫照片加上 `category`，分類按鈕會自己出現。
+
+要換成自己的照片，可以直接改 `neo/photos.js` 的 `raw` 陣列，或給每筆資料 `url`／`small`／`full`／`srcset` 指定路徑（例如 `../assets/photos/photo-001.jpg`）。
 
 網址：<https://vanix.github.io/sssh16th301/neo/>

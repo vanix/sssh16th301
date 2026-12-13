@@ -1,76 +1,51 @@
 /* ============================================================
    YOUTH CLIPPED! — 青春平面 / Neo-Brutalism 雜誌拼貼風
-   script.js：照片資料、卡片渲染、分類篩選、燈箱互動
+   script.js：卡片渲染、分類篩選（沒有分類就自動隱藏）、燈箱互動
    ------------------------------------------------------------
-   要換成自己的照片，只要修改下面的 PHOTOS 陣列：
-     id          唯一識別碼（字串）
-     url         圖片網址或本地路徑（例如 "photos/01.jpg"）
-     title       卡片與燈箱顯示的標題
-     category    分類（需與 CATEGORIES 內的名稱一致）
-     aspectRatio 長寬比，例如 "4/5"、"3/2"、"1/1"
-   選填：
-     caption     燈箱裡的簡短註解
-     sticker     貼紙文字（NEW / 2026 / SUMMER…）
-     stickerColor sun | blue | pink
-     tape        true 會在卡片上方加一段膠帶
-     tapeSide    "left" | "right"
+   照片資料放在 photos.js 的 window.PHOTOS。
+   每筆資料可用欄位：
+     id / n / title / category / aspectRatio
+     url（卡片圖）、small（小圖）、full（燈箱大圖）、srcset
+     caption（選填，空白就不顯示）
+     sticker / stickerColor / tape / tapeSide（選填裝飾）
    ============================================================ */
 
-const PHOTOS = [
-  { id: 'p01', url: 'https://picsum.photos/seed/youth-01/400/500', title: '下課十分鐘', category: '日常隨拍', aspectRatio: '4/5',
-    caption: '鐘聲一響，走廊比教室熱鬧三倍。', sticker: 'NEW', stickerColor: 'sun', tape: true },
-  { id: 'p02', url: 'https://picsum.photos/seed/youth-02/600/400', title: '操場上的夕陽', category: '日常隨拍', aspectRatio: '3/2',
-    caption: '跑完最後一圈，天空剛好變成橘色。' },
-  { id: 'p03', url: 'https://picsum.photos/seed/youth-03/400/400', title: '運動會預備', category: '活動紀錄', aspectRatio: '1/1',
-    caption: '鳴槍前的三秒鐘，全世界都安靜了。', sticker: '2026', stickerColor: 'blue' },
-  { id: 'p04', url: 'https://picsum.photos/seed/youth-04/400/500', title: '畢業倒數', category: '人像', aspectRatio: '4/5',
-    caption: '黑板上的數字越來越小，我們的膽子越來越大。', tape: true, tapeSide: 'right' },
-  { id: 'p05', url: 'https://picsum.photos/seed/youth-05/500/700', title: '課桌上的小宇宙', category: '日常隨拍', aspectRatio: '5/7',
-    caption: '課本、飲料、還有偷偷傳的紙條。' },
-  { id: 'p06', url: 'https://picsum.photos/seed/youth-06/600/450', title: '社團練舞', category: '活動紀錄', aspectRatio: '4/3',
-    caption: '同一段動作跳了三十次，終於整齊。', sticker: 'HOT', stickerColor: 'pink' },
-  { id: 'p07', url: 'https://picsum.photos/seed/youth-07/450/600', title: '走廊轉角', category: '人像', aspectRatio: '3/4',
-    caption: '回頭的那一秒，剛好被拍下來。' },
-  { id: 'p08', url: 'https://picsum.photos/seed/youth-08/600/400', title: '夏天第一口冰', category: '日常隨拍', aspectRatio: '3/2',
-    caption: '融化得比下課時間還快。', sticker: 'SUMMER', stickerColor: 'sun' },
-  { id: 'p09', url: 'https://picsum.photos/seed/youth-09/400/500', title: '制服日', category: '人像', aspectRatio: '4/5',
-    caption: '今天大家都很難得地準時。', tape: true },
-  { id: 'p10', url: 'https://picsum.photos/seed/youth-10/400/400', title: '校外教學', category: '活動紀錄', aspectRatio: '1/1',
-    caption: '車上唱歌唱到老師投降。' },
-  { id: 'p11', url: 'https://picsum.photos/seed/youth-11/600/450', title: '回家的路', category: '日常隨拍', aspectRatio: '4/3',
-    caption: '同一條路走了三年，今天特別慢。' },
-  { id: 'p12', url: 'https://picsum.photos/seed/youth-12/450/600', title: '黑板上的塗鴉', category: '日常隨拍', aspectRatio: '3/4',
-    caption: '值日生看到應該會想打人。', sticker: 'LOL', stickerColor: 'pink' },
-  { id: 'p13', url: 'https://picsum.photos/seed/youth-13/400/500', title: '舞台燈光', category: '活動紀錄', aspectRatio: '4/5',
-    caption: '上台前手在抖，燈一亮就不抖了。', tape: true, tapeSide: 'right' },
-  { id: 'p14', url: 'https://picsum.photos/seed/youth-14/500/700', title: '最好的我們', category: '人像', aspectRatio: '5/7',
-    caption: '這張一定要洗出來貼在牆上。' },
-  { id: 'p15', url: 'https://picsum.photos/seed/youth-15/600/400', title: '午餐時間', category: '日常隨拍', aspectRatio: '3/2',
-    caption: '交換菜色是每天的固定儀式。', sticker: 'YUM', stickerColor: 'sun' },
-  { id: 'p16', url: 'https://picsum.photos/seed/youth-16/400/400', title: '紀念冊拍攝', category: '活動紀錄', aspectRatio: '1/1',
-    caption: '攝影師說：「看這邊，笑一個。」' },
-  { id: 'p17', url: 'https://picsum.photos/seed/youth-17/450/600', title: '風吹過的早上', category: '人像', aspectRatio: '3/4',
-    caption: '頭髮亂了，但這張最自然。' },
-  { id: 'p18', url: 'https://picsum.photos/seed/youth-18/600/450', title: '課後輔導', category: '日常隨拍', aspectRatio: '4/3',
-    caption: '題目很難，但一起就不難了。' },
-  { id: 'p19', url: 'https://picsum.photos/seed/youth-19/400/500', title: '園遊會', category: '活動紀錄', aspectRatio: '4/5',
-    caption: '賣完最後一杯，大家自己喝。', sticker: 'SOLD OUT', stickerColor: 'blue', tape: true },
-  { id: 'p20', url: 'https://picsum.photos/seed/youth-20/500/700', title: '側臉', category: '人像', aspectRatio: '5/7',
-    caption: '沒有看鏡頭的那張，通常最好看。' },
-  { id: 'p21', url: 'https://picsum.photos/seed/youth-21/400/400', title: '校門口', category: '日常隨拍', aspectRatio: '1/1',
-    caption: '早上七點半，永遠有人在跑。' },
-  { id: 'p22', url: 'https://picsum.photos/seed/youth-22/600/400', title: '合唱比賽', category: '活動紀錄', aspectRatio: '3/2',
-    caption: '練了兩個月，只唱三分鐘。', sticker: 'ENCORE', stickerColor: 'pink' },
-  { id: 'p23', url: 'https://picsum.photos/seed/youth-23/450/600', title: '笑容收藏家', category: '人像', aspectRatio: '3/4',
-    caption: '快門按了十次，這張笑最真。', tape: true },
-  { id: 'p24', url: 'https://picsum.photos/seed/youth-24/400/500', title: '最後一堂課', category: '日常隨拍', aspectRatio: '4/5',
-    caption: '沒有人說話，鐘聲卻特別大聲。', sticker: 'THE END', stickerColor: 'sun' }
-];
+const PHOTOS = Array.isArray(window.PHOTOS) ? window.PHOTOS : [];
+
+// 有拍攝日期的照片依「新 → 舊」排序，沒日期的排在最後（維持檔名順序）。
+// 想保留原始檔名順序，把下面這行改成 false 即可。
+const SORT_BY_DATE = true;
+
+const UNDATED = '未標日期';
+
+/** 依拍攝日期排序（字串格式 YYYY.MM.DD 可直接比大小）。 */
+function sortByDate(list) {
+  return list.slice().sort((a, b) => {
+    const da = /^\d{4}\.\d{2}\.\d{2}$/.test(a.title) ? a.title : '';
+    const db = /^\d{4}\.\d{2}\.\d{2}$/.test(b.title) ? b.title : '';
+    if (da && db) return db.localeCompare(da);
+    if (da) return -1;
+    if (db) return 1;
+    return (a.n || 0) - (b.n || 0);
+  });
+}
+
+// 就地排序，讓後面所有流程（卡片、篩選、燈箱）都用同一個順序
+if (SORT_BY_DATE) {
+  const sorted = sortByDate(PHOTOS);
+  PHOTOS.length = 0;
+  PHOTOS.push(...sorted);
+}
+
+const displayTitle = (photo) => photo.title || UNDATED;
 
 const ALL = '全部';
-const CATEGORIES = [ALL, '日常隨拍', '活動紀錄', '人像'];
+const CATEGORIES = [ALL, ...new Set(PHOTOS.map((p) => p.category).filter(Boolean))];
 const CATEGORY_COLORS = { [ALL]: 'sun', '日常隨拍': 'mint', '活動紀錄': 'blue', '人像': 'pink' };
 const ROTATIONS = [-1.8, 1.2, 0, 1.6, -0.9, 2, -1.3, 0.8, -2, 1.4, -0.6, 1.9];
+const STICKER_COLORS = ['sun', 'blue', 'pink'];
+// 對應 style.css 的瀑布流欄數：手機 2 欄、平板 3 欄、桌機 4 欄
+const IMG_SIZES = '(max-width: 820px) 45vw, (max-width: 1180px) 30vw, 23vw';
 
 /* ── 取得頁面元素 ───────────────────────────── */
 const grid = document.getElementById('galleryGrid');
@@ -101,56 +76,79 @@ const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (ch) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
 ));
 
-function ratioParts(ratio) {
-  const [w, h] = String(ratio || '1/1').split('/').map(Number);
+function ratioParts(photo) {
+  if (photo.w > 0 && photo.h > 0) return [photo.w, photo.h];
+  const [w, h] = String(photo.aspectRatio || '1/1').split('/').map(Number);
   return (w > 0 && h > 0) ? [w, h] : [1, 1];
 }
 
-/** picsum 的網址結尾是 /寬/高，燈箱改用放大版；本地路徑則原樣回傳。 */
-function fullSizeUrl(photo) {
-  const [w, h] = ratioParts(photo.aspectRatio);
-  if (!/picsum\.photos/.test(photo.url)) return photo.url;
-  const scale = 1600 / Math.max(w, h);
-  return photo.url.replace(/\/\d+\/\d+$/, `/${Math.round(w * scale)}/${Math.round(h * scale)}`);
+/** 大字報式編號：01 / 184，超過 100 張自動變三位數。 */
+function padNumber(value, total) {
+  const digits = Math.max(2, String(total).length);
+  return String(value).padStart(digits, '0');
 }
 
-/* ── 分類按鈕 ───────────────────────────────── */
+const yearOf = (title) => (/^\d{4}/.test(title) ? title.slice(0, 4) : '');
+
+/* ── 分類按鈕（沒有分類資料時整排隱藏）───────── */
 function renderFilters() {
+  if (CATEGORIES.length <= 1) {
+    filters.hidden = true;
+    return;
+  }
+
+  filters.hidden = false;
   filters.innerHTML = CATEGORIES.map((name) => {
     const count = name === ALL ? PHOTOS.length : PHOTOS.filter((p) => p.category === name).length;
-    return `<button type="button" class="filter-btn" data-filter="${escapeHtml(name)}" data-color="${CATEGORY_COLORS[name] || 'sun'}"
-      aria-pressed="${name === state.filter}">${escapeHtml(name)}<span class="filter-btn__count">${count}</span></button>`;
+    return `<button type="button" class="filter-btn" data-filter="${escapeHtml(name)}"
+      data-color="${CATEGORY_COLORS[name] || 'sun'}" aria-pressed="${name === state.filter}">
+      ${escapeHtml(name)}<span class="filter-btn__count">${count}</span></button>`;
   }).join('');
 }
 
 /* ── 卡片 ───────────────────────────────────── */
 function cardHtml(photo, order) {
-  const [w, h] = ratioParts(photo.aspectRatio);
+  const [w, h] = ratioParts(photo);
   const rot = ROTATIONS[order % ROTATIONS.length];
-  const tape = photo.tape ? `<span class="tape${photo.tapeSide === 'right' ? ' tape--right' : ''}" aria-hidden="true"></span>` : '';
-  const sticker = photo.sticker
-    ? `<span class="sticker sticker--${photo.stickerColor || 'sun'}" aria-hidden="true">${escapeHtml(photo.sticker)}</span>`
+  const title = displayTitle(photo);
+  const category = photo.category || '';
+
+  // 沒有手動指定的裝飾時，用固定節奏自動加一點拼貼感
+  const showTape = photo.tape ?? (order % 9 === 2);
+  const stickerText = photo.sticker || (order % 11 === 5 ? (order < 12 ? 'NEW' : (yearOf(title) || 'SNAP')) : '');
+  const stickerColor = photo.stickerColor || STICKER_COLORS[order % STICKER_COLORS.length];
+
+  const tape = showTape
+    ? `<span class="tape${photo.tapeSide === 'right' ? ' tape--right' : ''}" aria-hidden="true"></span>`
     : '';
+  const sticker = stickerText
+    ? `<span class="sticker sticker--${stickerColor}" aria-hidden="true">${escapeHtml(stickerText)}</span>`
+    : '';
+  const catChip = category ? `<span class="neo-card__cat">${escapeHtml(category)}</span>` : '';
+  const body = `<div class="neo-card__body">
+        <h3 class="neo-card__title">${escapeHtml(title)}</h3>
+        ${catChip}
+      </div>`;
+  const label = `放大檢視：${escapeHtml(title)}`;
+  const srcset = photo.srcset ? ` srcset="${escapeHtml(photo.srcset)}" sizes="${IMG_SIZES}"` : '';
 
   return `
     <article class="neo-card" role="button" tabindex="0"
-      data-id="${escapeHtml(photo.id)}" data-cat="${escapeHtml(photo.category)}"
-      style="--rot:${rot}deg" aria-label="放大檢視：${escapeHtml(photo.title)}">
+      data-id="${escapeHtml(photo.id)}"${category ? ` data-cat="${escapeHtml(category)}"` : ''}
+      style="--rot:${rot}deg" aria-label="${label}">
       ${tape}
-      <div class="neo-card__media" style="aspect-ratio:${w}/${h}" data-label="${escapeHtml(photo.title)}">
-        <img src="${escapeHtml(photo.url)}" alt="${escapeHtml(photo.title)}"
+      <div class="neo-card__media" style="aspect-ratio:${w}/${h}" data-label="${escapeHtml(title)}">
+        <img src="${escapeHtml(photo.url)}"${srcset} alt="${escapeHtml(title)}"
           width="${w}" height="${h}" loading="lazy" decoding="async">
       </div>
       ${sticker}
-      <div class="neo-card__body">
-        <h3 class="neo-card__title">${escapeHtml(photo.title)}</h3>
-        <span class="neo-card__cat">${escapeHtml(photo.category)}</span>
-      </div>
+      ${body}
     </article>`;
 }
 
 function renderCards() {
   grid.innerHTML = PHOTOS.map(cardHtml).join('');
+
   grid.querySelectorAll('.neo-card').forEach((card) => {
     state.cards.set(card.dataset.id, card);
     card.addEventListener('click', () => openLightbox(card.dataset.id));
@@ -160,7 +158,7 @@ function renderCards() {
         openLightbox(card.dataset.id);
       }
     });
-    // 圖片載入失敗時（例如離線、CDN 被擋）留下一張有設計感的替代卡
+    // 圖片載入失敗時（例如離線）留下一張有設計感的替代卡
     const img = card.querySelector('img');
     img.addEventListener('error', () => {
       const media = card.querySelector('.neo-card__media');
@@ -193,9 +191,8 @@ function applyFilter(name) {
       card.classList.remove('is-filtered-out');
       if (wasHidden) {
         card.classList.remove('is-entering');
-        // 重新觸發進場動畫
         void card.offsetWidth;
-        card.style.animationDelay = `${appearing * 32}ms`;
+        card.style.animationDelay = `${appearing * 28}ms`;
         card.classList.add('is-entering');
         appearing += 1;
       }
@@ -218,19 +215,22 @@ function renderLightbox() {
   const photo = state.visible[state.index];
   if (!photo) return;
 
-  lbImage.src = fullSizeUrl(photo);
-  lbImage.alt = photo.title;
-  lbCounter.textContent = `${String(state.index + 1).padStart(2, '0')} / ${String(state.visible.length).padStart(2, '0')}`;
-  lbTitle.textContent = photo.title;
-  lbCategory.textContent = photo.category;
+  lbImage.src = photo.full || photo.url;
+  lbImage.alt = displayTitle(photo);
+  lbCounter.textContent = `${padNumber(state.index + 1, state.visible.length)} / ${padNumber(state.visible.length, state.visible.length)}`;
+  lbTitle.textContent = displayTitle(photo);
+  lbTitle.hidden = false;
+  lbCategory.textContent = photo.category || '';
+  lbCategory.hidden = !photo.category;
   lbCaption.textContent = photo.caption || '';
+  lbCaption.hidden = !photo.caption;
 
   // 先預載前後各一張，翻頁更順
   [state.index + 1, state.index - 1].forEach((i) => {
     const next = state.visible[(i + state.visible.length) % state.visible.length];
     if (next && next.id !== photo.id) {
       const preload = new Image();
-      preload.src = fullSizeUrl(next);
+      preload.src = next.full || next.url;
     }
   });
 }
