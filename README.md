@@ -6,7 +6,8 @@
 
 - `index.html`：整頁的 HTML + CSS + 少量 JavaScript（燈箱），直接開啟即可
 - `assets/photos/`：大圖（最長邊 1600px），燈箱使用
-- `assets/photos/thumbs/`：縮圖（最長邊 720px），照片牆使用
+- `assets/photos/thumbs/`：縮圖（最長邊 720px），高解析與平板使用
+- `assets/photos/thumbs-sm/`：小縮圖（最長邊 360px），手機會自動選這張，省流量
 - `assets/fonts.gstatic.com/s/greatvibes/`：英文手寫字體 Great Vibes（本地檔案）
 - `assets/site/`：favicon
 - `tools/build_gallery.py`：把一個資料夾的照片轉成照片牆區塊，並更新頁面上的照片數量
@@ -34,7 +35,7 @@
 
 iPhone 的 HEIC 照片需加裝 `pillow-heif`（`pip install pillow-heif`），腳本會自動轉正並輸出成 JPG；沒安裝時 HEIC 會被略過。
 
-照片會以拍立得樣式（白框＋陰影＋微傾斜）呈現，每張卡片以不同節奏上下漂浮；系統開啟「減少動態效果」時會自動停用漂浮。桌機 3 欄、平板 2 欄、手機 2 欄；點擊或按 Enter 可放大，方向鍵切換、Esc 關閉。
+照片會以拍立得樣式（白框＋陰影＋微傾斜）呈現，每張卡片以不同節奏上下漂浮；只有靠近目前畫面（前後 240px）的卡片才會播放漂浮動畫，其餘暫停，照片一多也不會拖慢捲動。系統開啟「減少動態效果」時會自動停用漂浮。手機與一般螢幕會透過 `srcset` 自動挑較小的縮圖。桌機 3 欄、平板 2 欄、手機 2 欄；點擊或按 Enter 可放大，方向鍵切換、Esc 關閉，放大時會先預載前後各一張。
 
 ## 設計
 

@@ -41,6 +41,9 @@ FLOAT_AMPS = [6.0, 5.0, 7.0, 5.5, 6.5, 5.0, 6.8, 5.4, 6.2, 4.8, 7.0, 5.8]
 FLOAT_DURS = [5.2, 6.4, 5.6, 6.8, 4.9, 6.6, 5.4, 6.2, 5.8, 6.9, 5.1, 6.5]
 FULL_EDGE = 1600
 THUMB_EDGE = 720
+THUMB_SMALL_EDGE = 360
+# Matches the CSS: 3 columns on desktop (card max-width 340px), 2 on phones.
+IMG_SIZES = "(max-width: 720px) 45vw, (max-width: 1080px) 30vw, 340px"
 
 
 def natural_key(path: Path):
@@ -84,7 +87,10 @@ def build_block(entries: list[dict]) -> str:
         alt = html.escape(f"班級照片 {i + 1:02d}", quote=True)
         figs.append(
             f'      <figure class="polaroid" style="--tilt:{tilt}deg; --float-amp:{amp:g}px; --float-duration:{dur:g}s; --float-delay:{delay:g}s" data-full="assets/photos/{e["full"]}">'
-            f'<img src="assets/photos/thumbs/{e["thumb"]}" alt="{alt}" width="{e["w"]}" height="{e["h"]}" loading="lazy" decoding="async">'
+            f'<img src="assets/photos/thumbs/{e["thumb"]}"'
+            f' srcset="assets/photos/thumbs-sm/{e["small"]} {e["sw"]}w, assets/photos/thumbs/{e["thumb"]} {e["w"]}w"'
+            f' sizes="{IMG_SIZES}"'
+            f' alt="{alt}" width="{e["w"]}" height="{e["h"]}" loading="lazy" decoding="async">'
             f"</figure>"
         )
     figures = "\n".join(figs)
@@ -130,11 +136,14 @@ def main() -> None:
 
     photos_dir = repo / "assets" / "photos"
     thumbs_dir = photos_dir / "thumbs"
+    small_dir = photos_dir / "thumbs-sm"
     photos_dir.mkdir(parents=True, exist_ok=True)
     thumbs_dir.mkdir(parents=True, exist_ok=True)
-    for old in list(photos_dir.glob("photo-*.jpg")) + list(thumbs_dir.glob("photo-*.jpg")) \
-            + list(photos_dir.glob("moment-*.jpg")) + list(thumbs_dir.glob("moment-*.jpg")):
-        old.unlink()
+    small_dir.mkdir(parents=True, exist_ok=True)
+    for folder in (photos_dir, thumbs_dir, small_dir):
+        for pattern in ("photo-*.jpg", "moment-*.jpg"):
+            for old in folder.glob(pattern):
+                old.unlink()
 
     entries = []
     skipped = []
@@ -144,12 +153,13 @@ def main() -> None:
         try:
             with Image.open(src) as im:
                 rgb = flatten_rgb(im)
+                sw, sh = save_variant(rgb, small_dir / name, THUMB_SMALL_EDGE, 76)
                 tw, th = save_variant(rgb, thumbs_dir / name, THUMB_EDGE, 78)
                 save_variant(rgb, photos_dir / name, FULL_EDGE, 84)
         except Exception as exc:  # noqa: BLE001
             skipped.append((src.name, str(exc)))
             continue
-        entries.append({"full": name, "thumb": name, "w": tw, "h": th})
+        entries.append({"full": name, "thumb": name, "small": name, "sw": sw, "w": tw, "h": th})
 
     if not entries:
         sys.exit("No photos could be read.")
