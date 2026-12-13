@@ -581,6 +581,7 @@ body.lb-open { overflow: hidden; }
 
   closeBtn.addEventListener('click', close);
   prevBtn.addEventListener('click', function () { show(index - 1); });
+  nextBtn.addEventListener('click', function () { show(index + 1); });
   box.addEventListener('click', function (e) {
     if (e.target === box) close();
   });
