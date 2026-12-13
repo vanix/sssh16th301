@@ -60,3 +60,15 @@ GitHub repo → **Settings → Pages**：
 ## 網址
 
 <https://vanix.github.io/sssh16th301/>
+
+## 另一個風格：neo/（青春平面拼貼風）
+
+`neo/` 是獨立的新版頁面，與根目錄的拍立得相簿並存，互不影響（根目錄 `index.html` 沒有被改動）。
+
+- `neo/index.html`：Tailwind CSS（CDN）+ 原生 JS 的單頁照片牆
+- `neo/style.css`：硬邊陰影、膠帶／貼紙、跑馬燈與進場動畫
+- `neo/script.js`：照片資料陣列（`PHOTOS`）、分類篩選、燈箱與鍵盤操作
+
+要換照片時改 `neo/script.js` 的 `PHOTOS`（`id`／`url`／`title`／`category`／`aspectRatio`），`url` 可以直接填本地路徑。
+
+網址：<https://vanix.github.io/sssh16th301/neo/>

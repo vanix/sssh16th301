@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YOUTH CLIPPED!｜青春拼貼影像誌</title>
+  <meta name="description" content="青春平面風格照片牆：分類篩選、拼貼卡片與全螢幕燈箱。">
+  <meta name="theme-color" content="#FFFDF7">
+
+  <!-- 假圖來源（日後換成本地照片可移除） -->
+  <link rel="preconnect" href="https://picsum.photos">
+  <link rel="preconnect" href="https://fastly.picsum.photos" crossorigin>
+
+  <!-- Tailwind CSS（Play CDN）：無需建置，直接開檔就能用 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cream: '#FFFDF7',
+              ink: '#111111',
+              sun: '#FFE600',
+              electric: '#3B82F6',
+              candy: '#FF5D8F'
+            },
+            fontFamily: {
+              display: ['"Arial Black"', '"Noto Sans TC"', '"Microsoft JhengHei"', 'sans-serif']
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-cream text-ink">
+  <!-- ── 頂部導覽 ───────────────────────────── -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="./index.html" aria-label="YOUTH CLIPPED 首頁">
+        YOUTH<span class="brand__bang">!</span>
+        <small>CLIPPED MAGAZINE</small>
+      </a>
+      <nav class="topnav" aria-label="主要導覽">
+        <a href="#gallery">照片牆</a>
+        <a href="#about">關於</a>
+        <a class="topnav__pill" href="../index.html">回原版相簿 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── 封面區 ───────────────────────────── -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero__copy">
+        <p class="eyebrow">ISSUE 01 <span>·</span> CLASS 301 <span>·</span> 2026</p>
+        <h1 id="heroTitle" class="hero__title">青春<br>不設限<span class="hero__dot">.</span></h1>
+        <p class="hero__lead">把日子剪貼成一本月刊。笑聲、考卷、操場的風，全部都在這裡。</p>
+        <a class="cta" href="#gallery">開始逛照片 <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="hero__deco" aria-hidden="true">
+        <div class="deco-blob deco-blob--sun"></div>
+        <div class="deco-blob deco-blob--blue"></div>
+        <span class="deco-star">✦</span>
+        <span class="deco-tag deco-tag--one">SUMMER 2026</span>
+        <span class="deco-tag deco-tag--two">GOOD VIBES ONLY</span>
+      </div>
+    </section>
+
+    <!-- ── 跑馬燈 ───────────────────────────── -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>SUNSHINE ✦ FRIENDS ✦ MEMORIES ✦ 301 ✦ 2026 ✦&nbsp;</span>
+        <span>SUNSHINE ✦ FRIENDS ✦ MEMORIES ✦ 301 ✦ 2026 ✦&nbsp;</span>
+        <span>SUNSHINE ✦ FRIENDS ✦ MEMORIES ✦ 301 ✦ 2026 ✦&nbsp;</span>
+        <span>SUNSHINE ✦ FRIENDS ✦ MEMORIES ✦ 301 ✦ 2026 ✦&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ── 照片牆 ───────────────────────────── -->
+    <section class="gallery" id="gallery" aria-labelledby="galleryTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">THE PHOTO WALL / 01</p>
+          <h2 id="galleryTitle" class="section-title">照片牆<span class="section-title__en">SNAP SHOTS</span></h2>
+        </div>
+        <p class="section-note">點一下照片可以放大看，<br>用 ← → 或按 ESC 也能操作。</p>
+      </div>
+
+      <!-- 分類按鈕由 script.js 依照片資料產生 -->
+      <div class="filters" id="filters" role="group" aria-label="照片分類篩選"></div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+
+      <div class="masonry" id="galleryGrid" aria-live="polite"></div>
+      <p class="empty-state" id="emptyState" hidden>這個分類還沒有照片喔 🙈</p>
+    </section>
+
+    <!-- ── 頁尾 ───────────────────────────── -->
+    <footer class="footer" id="about">
+      <div class="footer__card">
+        <span class="footer__sticker">THE END?</span>
+        <p class="footer__big">OUR STORY<br>GOES ON<span>!</span></p>
+        <p class="footer__small">YOUTH CLIPPED · 青春拼貼影像誌 · 2026</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ── 燈箱 ───────────────────────────── -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片放大檢視" hidden>
+    <div class="lightbox__panel">
+      <div class="lightbox__bar">
+        <span class="lightbox__counter" id="lbCounter"></span>
+        <button class="lb-close" id="lbClose" type="button" aria-label="關閉">✕</button>
+      </div>
+      <div class="lightbox__stage">
+        <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一張">‹</button>
+        <img class="lb-image" id="lbImage" alt="" decoding="async">
+        <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="下一張">›</button>
+      </div>
+      <div class="lightbox__meta">
+        <div>
+          <span class="lightbox__category" id="lbCategory"></span>
+          <h3 class="lightbox__title" id="lbTitle"></h3>
+          <p class="lightbox__caption" id="lbCaption"></p>
+        </div>
+        <p class="lightbox__hint">← → 切換 · ESC 關閉</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
